@@ -67,6 +67,106 @@ spec:
 
 `kubectl rollout undo deployment [deployment name] --to-revision=[revisoin number]`
 
+16. Pods restartPolicy
+    - Always (default)
+    - On Failed
+    - None
+17. kubernetes มี method การทำ healthy check 3 แบบ
+    - ExecAction (expect result: retrun0)
+    ```yaml
+    livenessProbe:
+            exec:
+              command:
+                - cat
+                - /usr/src/app/main.py
+            initialDelaySeconds: 15
+            periodSeconds: 15
+    ReadinessProbe:
+            exec:
+              command:
+                - cat
+                - /usr/src/app/main.py
+            initialDelaySeconds: 15
+            periodSeconds: 15
+    ```
+    - TCPSocketAction คือการเข้าไป check port listen
+    ```yaml
+        readinessProbe:
+            tcpSocket:
+              port: 5000
+            initialDelaySeconds: 15
+            periodSeconds: 5
+        livenessProbe:
+            tcpSocket:
+              port: 5000
+            initialDelaySeconds: 15
+            periodSeconds: 15
+    ```
+    - HTTPGetAction (expect result: retrun 200)
+    ```yaml
+        readinessProbe:
+            httpGet:
+              # Optional "host: my-host" for set specific ip of Pods
+              # Optional "scheme: HTTPS"
+              #schema: HTTPS
+              path: /
+              port: webservice
+              httpHeaders:
+              - name: Server
+                value: Werkzeug/0.12.2 Python/2.7.13
+            initialDelaySeconds: 15
+            periodSeconds: 5
+            timeoutSeconds: 10
+            successThreshold: 1
+            failureThreshold: 3
+        livenessProbe:
+            httpGet:
+              # Optional "host: my-host" for set specific ip of Pods
+              # Optional "scheme: HTTPS"
+              #schema: HTTPS
+              path: /
+              port: webservice
+              httpHeaders:
+              - name: Server
+                value: Werkzeug/0.12.2 Python/2.7.13
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            timeoutSeconds: 30
+            successThreshold: 1
+            failureThreshold: 10
+    ```
+18. Liveness คือการตรวจสอบว่ายังคงทำงานได้ปกติหรือไม่ 
+> Failed : ทำการ restart pods
+19. readiness คือตรวจสอบว่าพร้อมจะเริ่มทำงานหรือยัง
+> Failed : ไม่มีการ restart pods แต่จะปิดไม่อนุญาตให้ connection วิ่งเข้า pods
 
+20. LifeCycle Hook เป็นการกำหนด post start กับ pre stop ของ container
 
+21. ใน mindset ของ kubernetes pod ทุก pods จะต้องมีการจัดการ resource หากไม่ระบุ kubernetes จะเลือกค่า default ให้. 
+> ซึ่งมันต่ำเตี้ยเลี้ยดินมาก
+
+22. การกำหนด  limit memery ไม่สอดคล้องกับ application, หากเกิด mem leak, kubernetes จะทำการ OM kills และทำการ restart pods
+
+23. `kubectl port-forward` คือการ inject traffic จาก node เข้าไปยัง pods
+> เหมือนคำสัง `docker run -p [hostPort]:[containerPort]`
+
+`kubectl port-forward --address 0.0.0.0 pods/[pod name] [nodePort]:[podPort] -n [namespace]`
+
+24. การกำหนด Quota เป็นการป้องกันไม่ให้ HPA Over commit resource
+
+`kubectl create -f [quota.yml] -n [namespace]`
+
+```yaml
+Resource Quotas
+ Name:            webtest-quota
+ Resource         Used  Hard
+ --------         ---   ---
+ limits.cpu       0     4
+ limits.memory    0     4Gi
+ pods             0     4
+ requests.cpu     0     1
+ requests.memory  0     1Gi
+```
+25. limitRange เป็นการระบุขอบเขตการให้งาน resource ของ deployment
+> ในกรณีไม่มีการ limit resource ใน pods kubernetes จะเลือกเอาค่า default จาก limitRange
 
