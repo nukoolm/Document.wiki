@@ -30,3 +30,5 @@
 
 `kubectl explain pods` หรือ `kubectl explain service`
 
+9. DeamonSet เป็นตัวการันตีว่า ใน 1 node จะมี 1 pod เกิดขึ้นเสมอ
+
