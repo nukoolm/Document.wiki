@@ -169,4 +169,3 @@ Resource Quotas
 ```
 25. limitRange เป็นการระบุขอบเขตการให้งาน resource ของ deployment
 > ในกรณีไม่มีการ limit resource ใน pods kubernetes จะเลือกเอาค่า default จาก limitRange
-
