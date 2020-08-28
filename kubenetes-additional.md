@@ -211,3 +211,11 @@ rules:
   - Ref. Role
 
   - Argigate 
+
+34. initContainers จะเป็น container ที่ถูกกำหนดให้ทำงานบางอย่างๆ ก่อนที่ container production ทำงาน
+
+35. storageClass ทำการ auto povisioning pv ขึ้นมาหลังจากมีการสร้าง pvc
+
+36. deployment ถูกให้งานสำหรับ application ที่เป็น stageless เท่านั้น
+
+37. stagefulset เวลาสร้าง replicas มันจะสร้าง pod ทีล่ะตัว โดยรอให้ pod ก่อนหน้าสร้างเสร็จก่อนแล้วค่อยสร้าง pod ใหม่ ซึ่งต่างจาก deployment จะทำการสร้าง pod พร้อมๆกัน
