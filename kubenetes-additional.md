@@ -169,3 +169,45 @@ Resource Quotas
 ```
 25. limitRange เป็นการระบุขอบเขตการให้งาน resource ของ deployment
 > ในกรณีไม่มีการ limit resource ใน pods kubernetes จะเลือกเอาค่า default จาก limitRange
+
+26. deployment --> RC --> RS --> Pods Template
+
+27. CronJob --> job --> pods
+
+28. Batch Jobs Manager https://argoproj.github.io/
+> คล้ายๆ  BMC Ctrl-M
+
+29. Ephemeral Cotainer เป็น side car สำหรับ debug cntainer
+
+30. bash completion ของ kubectl https://blog.fabric8.io/enable-bash-completion-for-kubernetes-with-kubectl-506bc89fe79e
+
+31. คำสั่งในการแก้ไขหรือเพิ่มเติมข้อมูลจาก etcd 
+
+`kubectl replace --raw /[apiVersion]/[namespace]/[kind]/[entity]`
+
+32. Network plugin Calico สามารถทำ Network Policy ได้
+
+33. RBAC catagories
+  - Role and ClusterRole 
+  > role ทำแค่ใน namespace ใด namespace หนึ่ง, ClusterRole ทำได้ทุก namespace ภายใต้ cluster
+```yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  namespace: security
+  name: templaterole
+rules:
+- apiGroups: [""] # "" indicates the core API group
+  resources: ["pods"]
+  verbs: ["get", "watch", "list"]
+- apiGroups: ["apps"]
+  resources: ["deployments"]
+  verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+```
+> ps. verbs ได้มาจาก `kubectl api-resources -o wide`
+  - Role Binding 
+  > คือการผูก service account เข้ากับ role
+  
+  - Ref. Role
+
+  - Argigate 
